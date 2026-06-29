@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To My Favorite Person Letter</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="script.js" defer></script>
+</head>
+
+<body>
+  <audio id="bgMusic" loop preload="auto">
+    <source src="music.mp3" type="audio/mpeg" />
+  </audio>
+
+  <div class="app">
+    <div class="rose-transition" id="roseTransition"></div>
+
+    <section class="screen active" id="loadingScreen">
+      <div class="content">
+        <div class="mini-lock">🌼</div>
+        <div class="loading-title">LOADING YOUR SURPRISE...</div>
+        <div class="dots">•••</div>
+        <button class="btn" style="margin-top: 24px" onclick="showLock()">TAP TO START</button>
+      </div>
+    </section>
+
+    <section class="screen" id="lockScreen">
+      <div class="decor-bg">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+        <span class="heart-float" style="left:12%;bottom:8%;animation-delay:.1s">🌼</span>
+        <span class="heart-float" style="left:82%;bottom:18%;animation-delay:.8s">🤍</span>
+      </div>
+      <div class="content">
+        <div class="title-small">Secret garden</div>
+        <h1 class="main-title">Enter Password</h1>
+        <p class="subtext">A tiny surprise is waiting for you.</p>
+
+        <div class="daisy-game-container">
+          <div class="game-arena" id="gameArena">
+            <div class="game-basket" id="gameBasket">🧺</div>
+          </div>
+          <div class="daisy-game-text" id="gameText">Catch 5 daisies to unlock the hint! (0/5)</div>
+        </div>
+
+        <div class="lock-card" id="lockCard">
+          <div class="heart-lock">
+            <div class="shackle"></div>
+            <div class="heart-lock-body"></div>
+          </div>
+
+          <div class="pin-display">
+            <div class="pin-box" id="pin1">0</div>
+            <div class="pin-box" id="pin2">0</div>
+            <div class="pin-box" id="pin3">0</div>
+            <div class="pin-box" id="pin4">0</div>
+          </div>
+
+          <div class="keypad">
+            <button class="key" onclick="addNumber('1')">1</button>
+            <button class="key" onclick="addNumber('2')">2</button>
+            <button class="key" onclick="addNumber('3')">3</button>
+            <button class="key" onclick="addNumber('4')">4</button>
+            <button class="key" onclick="addNumber('5')">5</button>
+            <button class="key" onclick="addNumber('6')">6</button>
+            <button class="key" onclick="addNumber('7')">7</button>
+            <button class="key" onclick="addNumber('8')">8</button>
+            <button class="key" onclick="addNumber('9')">9</button>
+            <button class="key" onclick="clearPin()" style="font-size:11px">CLEAR</button>
+            <button class="key" onclick="addNumber('0')">0</button>
+            <button class="key" onclick="backspace()">⌫</button>
+          </div>
+
+          <button class="btn unlock-btn" onclick="checkPassword()">UNLOCK</button>
+          <div class="hint" id="lockHint">Hint: password is our monthsary.</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="envelopeScreen">
+      <div class="decor-bg">
+        <div class="cloud c1"></div>
+        <div class="cloud c2"></div>
+      </div>
+      <div class="content">
+        <div class="title-small">You unlocked it</div>
+        <h1 class="main-title">A Letter For You</h1>
+        <p class="subtext">Tap the envelope to open.</p>
+
+        <div class="envelope-stage">
+          <div class="big-envelope" onclick="openBoard()">
+            <div class="letter-peek">🌼</div>
+            <div class="wax">🌼</div>
+          </div>
+          <button class="btn" onclick="openBoard()">OPEN LETTER</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="screen" id="boardScreen">
+      <div class="bg-heart-shower" id="heartShower"></div>
+
+      <div class="coupon-trigger" onclick="toggleCouponDrawer()">🎟️</div>
+
+      <div class="coupon-drawer" id="couponDrawer">
+        <div class="coupon-header">
+          <h3>Your Love Vouchers 🌼</h3>
+          <button class="close-drawer" onclick="toggleCouponDrawer()">✕</button>
+        </div>
+        <div class="coupon-item">
+          <div class="coupon-info"><h4>☕ Premium Coffee Date</h4><p>Redeemable anytime you want a cozy talk.</p></div>
+          <button class="btn" style="padding:4px 10px; font-size:10px" onclick="claimCoupon(this)">CLAIM</button>
+        </div>
+        <div class="coupon-item">
+          <div class="coupon-info"><h4>💆‍♂️ Picknic Date</h4><p>Valid for a full relaxation session.</p></div>
+          <button class="btn" style="padding:4px 10px; font-size:10px" onclick="claimCoupon(this)">CLAIM</button>
+        </div>
+        <div class="coupon-item">
+          <div class="coupon-info"><h4>🎬 Movie Date Choice</h4><p>You choose the movie, I'll buy some snacks.</p></div>
+          <button class="btn" style="padding:4px 10px; font-size:10px" onclick="claimCoupon(this)">CLAIM</button>
+        </div>
+      </div>
+
+      <div class="board">
+        <div class="board-inner">
+          
+          <div class="ticker-badge">
+            <label>Time Spent Loving You</label>
+            <div class="ticker-time" id="loveTicker">Counting...</div>
+          </div>
+
+          <div class="music-card" id="musicCard">
+            <div class="album" id="albumDisk">♪</div>
+            <div class="music-text">
+              <strong>Statue</strong>
+              <span>Tap play for music</span><br>
+              <button class="mini-play" id="musicBtn" onclick="toggleMusic()">Play</button>
+            </div>
+          </div>
+
+          <div class="fav-sticker">Favorite person ♡</div>
+
+          <div class="polaroid-area">
+            <div class="polaroid-container" style="--delay: 0.1s" id="pContainer1">
+              <div class="polaroid-card-inner" style="--rot:-4deg">
+                <div class="polaroid-front">
+                  <div class="canvas-container">
+                    <img src="photo1.jpeg" alt="Memory 1" class="under-photo">
+                    <canvas class="scratch-canvas" data-text="Scratch Me 🌼" data-id="1"></canvas>
+                  </div>
+                  <div class="caption">first memory</div>
+                  <div class="flip-hint-btn" id="flipBtn1" onclick="toggleFlipPolaroid(1)">🔄</div>
+                </div>
+                <div class="polaroid-back" onclick="toggleFlipPolaroid(1)">
+                  <div class="secret-note-text">"I still remember the exact moment this happened. My absolute favorite day with you. 🤍"</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="polaroid-container" style="--delay: 0.3s" id="pContainer2">
+              <div class="polaroid-card-inner" style="--rot:4deg">
+                <div class="polaroid-front">
+                  <div class="canvas-container">
+                    <img src="photo2.jpeg" alt="Memory 2" class="under-photo">
+                    <canvas class="scratch-canvas" data-text="Rub Here ✨" data-id="2"></canvas>
+                  </div>
+                  <div class="caption">sweet moment</div>
+                  <div class="flip-hint-btn" id="flipBtn2" onclick="toggleFlipPolaroid(2)">🔄</div>
+                </div>
+                <div class="polaroid-back" onclick="toggleFlipPolaroid(2)">
+                  <div class="secret-note-text">"Looking at this picture makes me realize how incredibly lucky I am to have you as my partner. 🥰"</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="polaroid-container" style="--delay: 0.5s" id="pContainer3">
+              <div class="polaroid-card-inner" style="--rot:3deg">
+                <div class="polaroid-front">
+                  <div class="canvas-container">
+                    <img src="photo3.jpeg" alt="Memory 3" class="under-photo">
+                    <canvas class="scratch-canvas" data-text="Reveal 💛" data-id="3"></canvas>
+                  </div>
+                  <div class="caption">my favorite</div>
+                  <div class="flip-hint-btn" id="flipBtn3" onclick="toggleFlipPolaroid(3)">🔄</div>
+                </div>
+                <div class="polaroid-back" onclick="toggleFlipPolaroid(3)">
+                  <div class="secret-note-text">"You look so incredibly beautiful here. Every single detail of you is perfect to me. 🌼"</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="polaroid-container" style="--delay: 0.7s" id="pContainer4">
+              <div class="polaroid-card-inner" style="--rot:-3deg">
+                <div class="polaroid-front">
+                  <div class="canvas-container">
+                    <img src="photo4.jpeg" alt="Memory 4" class="under-photo">
+                    <canvas class="scratch-canvas" data-text="Always You 🌼" data-id="4"></canvas>
+                  </div>
+                  <div class="caption">always you</div>
+                  <div class="flip-hint-btn" id="flipBtn4" onclick="toggleFlipPolaroid(4)">🔄</div>
+                </div>
+                <div class="polaroid-back" onclick="toggleFlipPolaroid(4)">
+                  <div class="secret-note-text">"Through everything, tomorrow, and forever, it will always be you, my loveyy. 💛"</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="note-tag">From: Sherwin<br>For: Janeyyy</div>
+          <div class="memo" id="typedMessage"></div>
+        </div>
+      </div>
+
+      <div class="bottom-nav">
+        <button class="btn" onclick="typeMessage()">SHOW MESSAGE</button>
+        <button class="btn" onclick="showFinal()">FINISH</button>
+      </div>
+    </section>
+
+    <section class="screen" id="finalScreen">
+      <div class="content">
+        <div class="final-card">
+          <h1>That’s all 💌</h1>
+          <p>Here is a little recap of our favorite moments together:</p>
+          
+          <div class="full-slideshow">
+            <img src="photo1.jpeg" class="slide-img" alt="Recap 1">
+            <img src="photo2.jpeg" class="slide-img" alt="Recap 2">
+            <img src="photo3.jpeg" class="slide-img" alt="Recap 3">
+            <img src="photo4.jpeg" class="slide-img" alt="Recap 4">
+          </div>
+
+          <p style="font-style: italic; font-size:12px; color: var(--wine)">I love you always!</p>
+          <button class="btn" onclick="showBoardAgain()">BACK</button>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+</html>
